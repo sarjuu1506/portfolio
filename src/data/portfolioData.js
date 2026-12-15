@@ -212,15 +212,6 @@ export const FEATURED_PROJECTS = [
  */
 export const ADDITIONAL_REPOSITORIES = [
   {
-    id: 'cloud-notes',
-    name: 'cloud-notes-',
-    badge: 'GitHub Repository',
-    description:
-      'Public repository on GitHub. View source code, commit history, and project files directly on GitHub.',
-    githubUrl: 'https://github.com/sarjuu1506/cloud-notes-',
-    screenshot: null,
-  },
-  {
     id: 'frontend-repo',
     name: 'frontend',
     badge: 'GitHub Repository',
