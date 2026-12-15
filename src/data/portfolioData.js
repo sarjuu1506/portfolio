@@ -124,18 +124,38 @@ export const SKILL_CATEGORIES = [
  */
 export const FEATURED_PROJECTS = [
   {
-    id: 'ai-brand-sentiment-monitor',
+    id: 'voice-cloning-detection',
     number: '01',
+    category: 'AI / Speech Forensics',
+    title: 'Voice Cloning Detection',
+    theme: 'navy',
+    technologies: ['Python', 'FastAPI', 'Wav2Vec2 / HuBERT', 'ONNX'],
+    description:
+      'A web application that classifies speech audio as human or AI-generated using pretrained voice-detection models, waveform visualization, and speech emotion analysis.',
+    highlights: [
+      'Developed a web application to classify speech audio as human or AI-generated using pretrained voice-detection models.',
+      'Added audio file upload and live microphone recording, with waveform visualization and segment-level results.',
+      'Integrated ONNX-based speech emotion analysis and prosody features; includes an optional custom fine-tuning workflow.',
+    ],
+    screenshot: null,
+    liveUrl: null,
+    githubUrl: 'https://github.com/sarjuu1506?tab=repositories',
+    mockupType: 'voice',
+  },
+  {
+    id: 'ai-brand-sentiment-monitor',
+    number: '02',
     category: 'AI / NLP Application',
     title: 'AI Brand Sentiment Monitor',
-    theme: 'navy',
-    technologies: ['Python', 'NLP', 'AI', 'Sentiment Analysis'],
+    theme: 'cobalt',
+    reversed: true,
+    technologies: ['Python', 'NLP', 'AI', 'Sentiment Analysis', 'Transformer Models'],
     description:
       'An AI-powered sentiment analysis application that classifies public brand feedback into positive, negative, and neutral categories.',
     highlights: [
       'Built an end-to-end sentiment analysis pipeline.',
       'Implemented text preprocessing and classification.',
-      'Designed a dashboard for visualizing sentiment insights.',
+      'Designed a dashboard for visualizing sentiment insights and surfacing improvement suggestions.',
       'Advanced through multiple rounds of a national-level app development competition.',
     ],
     screenshot: null,
@@ -145,11 +165,10 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'municipal-waste-management-system',
-    number: '02',
+    number: '03',
     category: 'UI/UX & Responsive Web',
     title: 'Municipal Waste Management System',
-    theme: 'cobalt',
-    reversed: true,
+    theme: 'light',
     technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design'],
     description:
       'A responsive waste management interface designed to help municipal operators visualize collection schedules and waste pickup routes.',
@@ -166,10 +185,11 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: 'frontend-development-practice',
-    number: '03',
+    number: '04',
     category: 'React Architecture',
     title: 'Frontend Development Practice',
-    theme: 'light',
+    theme: 'navy',
+    reversed: true,
     technologies: ['React', 'JavaScript', 'CSS3', 'React Router'],
     description:
       'A collection of frontend development exercises and applications focused on reusable components, responsive layouts, and interactive user experiences.',

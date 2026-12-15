@@ -2,6 +2,87 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 
+function VoiceDetectionInteractiveDemo() {
+  const [sample, setSample] = useState('human');
+  const bars =
+    sample === 'human'
+      ? [28, 46, 68, 52, 82, 44, 60, 74, 38, 64, 50, 34]
+      : [42, 44, 72, 74, 70, 68, 72, 70, 44, 42, 40, 38];
+
+  return (
+    <div style={{ display: 'grid', gap: '0.9rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <button
+          type="button"
+          className={`skill-tab ${sample === 'human' ? 'skill-tab--active' : ''}`}
+          onClick={() => setSample('human')}
+        >
+          Sample A · Upload Audio
+        </button>
+        <button
+          type="button"
+          className={`skill-tab ${sample === 'synthetic' ? 'skill-tab--active' : ''}`}
+          onClick={() => setSample('synthetic')}
+        >
+          Sample B · Live Mic Segment
+        </button>
+      </div>
+
+      <div
+        style={{
+          background: '#FFFFFF',
+          padding: '1rem',
+          borderRadius: '12px',
+          border: '1px solid rgba(16,24,40,0.14)',
+          display: 'grid',
+          gap: '0.75rem',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <strong>Waveform &amp; Segment-Level Inspection</strong>
+          <span
+            className={`mockup-stat__pill ${
+              sample === 'human' ? 'mockup-stat__pill--pos' : 'mockup-stat__pill--neg'
+            }`}
+          >
+            {sample === 'human' ? 'Human Speech' : 'AI-Generated Segment'}
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            height: '72px',
+            padding: '0.6rem',
+            background: '#F5F3ED',
+            borderRadius: '10px',
+            border: '1px solid rgba(16,24,40,0.12)',
+          }}
+          aria-hidden="true"
+        >
+          {bars.map((height, idx) => (
+            <span
+              key={idx}
+              style={{
+                flex: 1,
+                height: `${height}%`,
+                borderRadius: '999px',
+                background: sample === 'synthetic' && idx >= 2 && idx <= 7 ? '#FF7657' : '#2457E8',
+              }}
+            />
+          ))}
+        </div>
+
+        <div style={{ fontSize: '0.84rem', color: '#344054' }}>
+          Model Stack: <strong>Wav2Vec2 / HuBERT</strong> · ONNX Speech Emotion &amp; Prosody Pipeline
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SentimentInteractiveDemo() {
   const [input, setInput] = useState(
     'The interface feels clean, intuitive, and easy to navigate!'
@@ -251,6 +332,7 @@ export default function ProjectPreviewModal({ project, onClose }) {
           <strong>Interactive Interface Preview:</strong> Exploring the frontend interaction pattern for this project. Add a deployed <code>liveUrl</code> in <code>src/data/portfolioData.js</code> to link directly to an external hosting URL.
         </div>
 
+        {project.mockupType === 'voice' && <VoiceDetectionInteractiveDemo />}
         {project.mockupType === 'sentiment' && <SentimentInteractiveDemo />}
         {project.mockupType === 'waste' && <WasteScheduleInteractiveDemo />}
         {project.mockupType === 'frontend' && <FrontendComponentsInteractiveDemo />}

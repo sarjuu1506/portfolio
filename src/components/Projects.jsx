@@ -14,6 +14,71 @@ function ProjectVisualPreview({ project }) {
     );
   }
 
+  if (project.mockupType === 'voice') {
+    const waveHeights = [22, 40, 62, 48, 78, 56, 36, 70, 84, 52, 66, 38, 74, 46, 58, 30];
+    return (
+      <div className="ui-mockup" aria-label="Voice Cloning Detection interface preview">
+        <div className="ui-mockup__chrome">
+          <div className="ui-mockup__dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <span className="ui-mockup__url">voice-cloning-detection · fastapi</span>
+        </div>
+
+        <div className="mockup-pipeline">
+          <div className="mockup-pipeline__row">
+            <strong>Audio Input &amp; Waveform</strong>
+            <span className="mockup-stat__pill mockup-stat__pill--pos">Wav2Vec2 / HuBERT</span>
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '4px',
+              height: '66px',
+              padding: '0.5rem 0.65rem',
+              background: '#F5F3ED',
+              borderRadius: '8px',
+              border: '1px solid rgba(16,24,40,0.12)',
+            }}
+            aria-hidden="true"
+          >
+            {waveHeights.map((h, i) => (
+              <span
+                key={i}
+                style={{
+                  width: '100%',
+                  height: `${h}%`,
+                  borderRadius: '999px',
+                  background: i >= 10 && i <= 13 ? '#FF7657' : '#2457E8',
+                }}
+              />
+            ))}
+          </div>
+          <div className="mockup-pipeline__row" style={{ flexWrap: 'wrap' }}>
+            <span className="mockup-pipeline__step">File Upload</span>
+            <span className="mockup-pipeline__step">Live Microphone</span>
+            <span className="mockup-pipeline__step">Segment Analysis</span>
+          </div>
+        </div>
+
+        <div className="mockup-feed">
+          <div className="mockup-feed__item">
+            <span>Segment 01–02 · Speech Classification</span>
+            <span className="mockup-stat__pill mockup-stat__pill--pos">Human</span>
+          </div>
+          <div className="mockup-feed__item">
+            <span>ONNX Emotion &amp; Prosody Features</span>
+            <span className="mockup-stat__pill mockup-stat__pill--neg">Segment Check</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (project.mockupType === 'sentiment') {
     return (
       <div className="ui-mockup" aria-label="AI Brand Sentiment Monitor interface preview">
